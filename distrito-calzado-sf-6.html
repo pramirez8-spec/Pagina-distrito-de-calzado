@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Distrito del Calzado San Francisco · Bucaramanga</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --w:#FAFAF7;
+  --s:#F3F0E8;
+  --s2:#EAE5D8;
+  --b1:#C8B99A;
+  --b2:#A0865F;
+  --b3:#6B5035;
+  --b4:#3D2A18;
+  --k:#1A1008;
+  --t1:#2E1D0E;
+  --t2:#6B5035;
+  --t3:#9A7D5E;
+  --line:rgba(107,80,53,.12);
+  --line2:rgba(107,80,53,.25);
+  --r:0px;
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'Jost',sans-serif;background:var(--w);color:var(--t1);line-height:1.6;overflow-x:hidden}
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--s)}
+::-webkit-scrollbar-thumb{background:var(--b2)}
+
+/* ─── UTILITY ─── */
+.serif{font-family:'Playfair Display',serif}
+.tag{font-size:.68rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--b2)}
+.divider{width:48px;height:1px;background:var(--b1);display:block;margin:1rem 0 1.5rem}
+.divider-center{margin:1rem auto 1.5rem}
+
+/* ─── NAVIGATION ─── */
+#nav{
+  position:fixed;top:0;left:0;right:0;z-index:999;
+  height:68px;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 5vw;
+  background:rgba(250,250,247,.96);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid transparent;
+  transition:border-color .3s,box-shadow .3s;
+}
+#nav.solid{border-color:var(--line);box-shadow:0 1px 24px rgba(26,16,8,.06)}
+.nav-brand{
+  display:flex;flex-direction:column;gap:1px;text-decoration:none;
+}
+.nav-brand-main{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:500;color:var(--b3);letter-spacing:.02em}
+.nav-brand-sub{font-size:.62rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--t3)}
+.nav-menu{display:flex;align-items:center;gap:2.8rem;list-style:none}
+.nav-menu a{font-size:.75rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--t2);text-decoration:none;transition:color .2s;position:relative;padding-bottom:2px}
+.nav-menu a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:1px;background:var(--b3);transition:width .25s}
+.nav-menu a:hover{color:var(--b3)}
+.nav-menu a:hover::after{width:100%}
+.nav-cta{
+  font-size:.7rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+  padding:.6rem 1.5rem;
+  background:var(--b3);color:var(--w);
+  text-decoration:none;border:none;cursor:pointer;
+  transition:background .2s,transform .15s;
+  font-family:'Jost',sans-serif;
+}
+.nav-cta:hover{background:var(--b4);transform:translateY(-1px)}
+
+/* ─── HERO ─── */
+#hero{
+  min-height:100vh;
+  display:grid;grid-template-columns:1fr 1fr;
+  padding-top:68px;
+  position:relative;overflow:hidden;
+}
+.hero-left{
+  display:flex;flex-direction:column;justify-content:center;
+  padding:7vw 5vw 7vw 5vw;
+  background:var(--w);
+  position:relative;z-index:1;
+}
+.hero-right{
+  background:var(--b4);
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:4rem 3rem;
+  position:relative;overflow:hidden;
+}
+.hero-right-pattern{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(250,250,247,.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(250,250,247,.03) 1px,transparent 1px);
+  background-size:40px 40px;
+}
+.hero-right-text{position:relative;z-index:1}
+.hero-eyebrow{display:flex;align-items:center;gap:.8rem;margin-bottom:1.8rem}
+.hero-eyebrow::before{content:'';display:block;width:32px;height:1px;background:var(--b1)}
+.hero-num{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(3.5rem,7vw,6rem);
+  font-weight:400;line-height:.95;
+  color:var(--t1);
+  margin:0 0 2rem;
+}
+.hero-num em{font-style:italic;color:var(--b2)}
+.hero-lead{
+  font-size:1rem;font-weight:300;color:var(--t3);
+  max-width:400px;line-height:1.8;margin-bottom:3rem;
+}
+.hero-btns{display:flex;gap:.8rem;flex-wrap:wrap}
+.btn-dark{
+  padding:.85rem 2.2rem;
+  background:var(--b3);color:var(--w);
+  font-size:.75rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  text-decoration:none;border:none;cursor:pointer;
+  font-family:'Jost',sans-serif;
+  transition:background .2s,transform .15s;display:inline-block;
+}
+.btn-dark:hover{background:var(--b4);transform:translateY(-2px)}
+.btn-ghost{
+  padding:.85rem 2.2rem;
+  background:transparent;color:var(--b3);
+  border:1px solid var(--b2);
+  font-size:.75rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  text-decoration:none;cursor:pointer;
+  font-family:'Jost',sans-serif;
+  transition:all .2s;display:inline-block;
+}
+.btn-ghost:hover{background:var(--b3);color:var(--w);border-color:var(--b3)}
+.hero-stats{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1px;
+  background:var(--line2);
+  border:1px solid var(--line2);
+  margin-top:3.5rem;
+}
+.hero-stat{
+  background:var(--w);padding:1.4rem 1rem;text-align:center;
+}
+.hero-stat-n{font-family:'Playfair Display',serif;font-size:2rem;font-weight:500;color:var(--b3);line-height:1}
+.hero-stat-l{font-size:.65rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--t3);margin-top:.3rem}
+
+/* right panel stats */
+.panel-stats{display:flex;flex-direction:column;gap:2rem;position:relative;z-index:1}
+.panel-stat-n{font-family:'Playfair Display',serif;font-size:3.5rem;font-weight:400;color:var(--w);line-height:1;opacity:.9}
+.panel-stat-l{font-size:.7rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--b1);margin-top:.3rem}
+.panel-divider{width:100%;height:1px;background:rgba(250,250,247,.1);margin:1rem 0}
+.hero-right-badge{
+  position:absolute;top:3rem;right:3rem;z-index:1;
+  background:var(--b2);
+  width:100px;height:100px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;
+}
+.badge-n{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:500;color:var(--w);line-height:1}
+.badge-l{font-size:.55rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:rgba(250,250,247,.75);margin-top:.25rem}
+
+/* ─── SECTION WRAPPER ─── */
+.sec{padding:6rem 5vw}
+.sec-center{text-align:center}
+.sec-h{margin-bottom:4rem}
+.sec-h-center{text-align:center;max-width:600px;margin:0 auto 4rem}
+.sec-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,2.8rem);font-weight:400;line-height:1.15;color:var(--t1);margin-bottom:.6rem}
+.sec-sub{font-size:.95rem;font-weight:300;color:var(--t3);line-height:1.75;max-width:480px}
+.sec-sub-center{max-width:520px;margin:0 auto}
+
+/* ─── NOSOTROS ─── */
+#nosotros{background:var(--s);display:grid;grid-template-columns:1fr 1fr;gap:0}
+.about-left{padding:6rem 5vw;display:flex;flex-direction:column;justify-content:center}
+.about-body{font-size:.95rem;font-weight:300;color:var(--t3);line-height:1.85;margin-bottom:1.2rem}
+.about-pull{
+  border-left:2px solid var(--b1);padding-left:1.5rem;
+  font-family:'Playfair Display',serif;font-style:italic;font-size:1.15rem;
+  color:var(--b3);line-height:1.6;margin:2.2rem 0;
+}
+.feat-list{display:flex;flex-direction:column;gap:.75rem;margin-top:2rem}
+.feat-item{display:flex;align-items:center;gap:1rem;font-size:.88rem;color:var(--t2)}
+.feat-item::before{content:'';flex-shrink:0;width:4px;height:4px;border-radius:50%;background:var(--b2)}
+.about-right{
+  background:var(--b3);
+  display:grid;grid-template-rows:1fr 1fr;
+}
+.about-panel{padding:3rem;border-bottom:1px solid rgba(250,250,247,.08);display:flex;flex-direction:column;justify-content:flex-end}
+.about-panel:last-child{border-bottom:none;background:var(--b4)}
+.about-panel-n{font-family:'Playfair Display',serif;font-size:3rem;font-weight:400;color:var(--w);opacity:.9;line-height:1}
+.about-panel-l{font-size:.7rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--b1);margin:.4rem 0 .8rem}
+.about-panel-d{font-size:.85rem;font-weight:300;color:rgba(250,250,247,.55);line-height:1.6}
+
+/* ─── CATEGORÍAS ─── */
+#categorias{background:var(--w)}
+.cat-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1px;
+  background:var(--line);
+  border:1px solid var(--line);
+}
+.cat-img-wrap{
+  width:calc(100% + 4.4rem);
+  margin:-2.8rem -2.2rem 1.6rem;
+  height:200px;overflow:hidden;
+  position:relative;background:var(--s2);
+  flex-shrink:0;
+}
+.cat-img-wrap img{
+  width:100%;height:100%;object-fit:cover;object-position:center;display:block;
+  transition:transform .5s ease;
+  filter:saturate(.9) brightness(.97);
+}
+.cat-card:hover .cat-img-wrap img{transform:scale(1.06);filter:saturate(1.05) brightness(1)}
+.cat-img-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to bottom,rgba(61,42,24,.05) 50%,rgba(61,42,24,.28));
+}
+.cat-card{
+  background:var(--w);
+  padding:2.8rem 2.2rem;
+  cursor:pointer;
+  position:relative;overflow:hidden;
+  transition:background .25s;
+  display:flex;flex-direction:column;
+}
+.cat-card:hover{background:var(--s)}
+.cat-card-accent{
+  position:absolute;top:0;left:0;width:3px;height:0;
+  background:var(--b2);transition:height .35s;
+}
+.cat-card:hover .cat-card-accent{height:100%}
+.cat-num{
+  font-family:'Playfair Display',serif;font-size:.85rem;
+  color:var(--b1);margin-bottom:1.5rem;display:block;
+}
+.cat-icon{color:var(--b2);margin-bottom:1.2rem}
+.cat-icon svg{width:36px;height:36px}
+.cat-title{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:500;color:var(--t1);margin-bottom:.6rem}
+.cat-desc{font-size:.83rem;font-weight:300;color:var(--t3);line-height:1.7}
+.cat-link{
+  display:inline-flex;align-items:center;gap:.5rem;margin-top:1.4rem;
+  font-size:.68rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--b2);text-decoration:none;
+}
+.cat-link svg{width:12px;height:12px;transition:transform .2s}
+.cat-card:hover .cat-link svg{transform:translateX(4px)}
+
+/* ─── DIRECTORIO ─── */
+#directorio{background:var(--b4)}
+#directorio .tag{color:var(--b1)}
+#directorio .sec-title{color:var(--w)}
+#directorio .sec-sub{color:var(--b1)}
+#directorio .divider{background:rgba(200,185,154,.3)}
+.dir-controls{
+  display:grid;grid-template-columns:1fr auto auto;gap:1rem;
+  margin-bottom:2.5rem;align-items:center;
+}
+.dir-input{
+  background:rgba(250,250,247,.06);
+  border:1px solid rgba(250,250,247,.12);
+  color:var(--w);padding:.8rem 1.2rem;
+  font-family:'Jost',sans-serif;font-size:.88rem;
+  outline:none;transition:border-color .2s;
+}
+.dir-input::placeholder{color:rgba(200,185,154,.4)}
+.dir-input:focus{border-color:var(--b1)}
+.dir-select{
+  background:rgba(250,250,247,.06);
+  border:1px solid rgba(250,250,247,.12);
+  color:var(--w);padding:.8rem 1.2rem;
+  font-family:'Jost',sans-serif;font-size:.83rem;
+  outline:none;cursor:pointer;-webkit-appearance:none;
+  min-width:180px;
+}
+.dir-select option{background:var(--b4)}
+.dir-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+  gap:1px;background:rgba(250,250,247,.06);
+  border:1px solid rgba(250,250,247,.06);
+}
+.dir-card{
+  background:var(--b4);padding:1.8rem 1.6rem;
+  transition:background .2s;cursor:default;
+}
+.dir-card:hover{background:rgba(250,250,247,.04)}
+.dir-logo{
+  width:44px;height:44px;border-radius:4px;
+  object-fit:cover;flex-shrink:0;border:1px solid rgba(250,250,247,.1);
+  background:rgba(250,250,247,.06);
+}
+.dir-logo-ph{
+  width:44px;height:44px;border-radius:4px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:500;
+  color:var(--b1);border:1px solid rgba(200,185,154,.2);
+  background:rgba(250,250,247,.05);
+}
+.dir-card-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.8rem}
+.dir-badge{
+  font-size:.6rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--b1);border:1px solid rgba(200,185,154,.3);padding:.2rem .6rem;
+}
+.dir-name{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--w);margin-bottom:.3rem}
+.dir-detail{font-size:.8rem;font-weight:300;color:var(--b1);line-height:1.55}
+.dir-actions{display:flex;gap:.6rem;margin-top:1.2rem;padding-top:1.2rem;border-top:1px solid rgba(250,250,247,.07)}
+.dir-btn{
+  font-size:.65rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--b1);background:none;
+  border:1px solid rgba(200,185,154,.25);padding:.35rem .85rem;
+  cursor:pointer;font-family:'Jost',sans-serif;
+  transition:all .2s;
+}
+.dir-btn:hover{background:var(--b2);border-color:var(--b2);color:var(--w)}
+.dir-empty{grid-column:1/-1;text-align:center;padding:3rem;color:var(--b1);font-size:.9rem;font-weight:300}
+
+/* ─── UBICACIÓN ─── */
+#ubicacion{background:var(--s);display:grid;grid-template-columns:1fr 1fr;padding:0}
+.loc-left{padding:6rem 5vw;display:flex;flex-direction:column;justify-content:center}
+.loc-items{display:flex;flex-direction:column;gap:2rem;margin-top:2.5rem}
+.loc-item{display:grid;grid-template-columns:20px 1fr;gap:1rem;align-items:start}
+.loc-icon{color:var(--b2);padding-top:2px}
+.loc-icon svg{width:18px;height:18px}
+.loc-label{font-size:.65rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--b2);margin-bottom:.25rem}
+.loc-val{font-size:.9rem;font-weight:300;color:var(--t3);line-height:1.6}
+.loc-btns{display:flex;gap:.8rem;margin-top:2.8rem;flex-wrap:wrap}
+.btn-brown{
+  padding:.8rem 1.8rem;background:var(--b3);color:var(--w);
+  font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  border:none;cursor:pointer;font-family:'Jost',sans-serif;
+  transition:background .2s,transform .15s;text-decoration:none;display:inline-block;
+}
+.btn-brown:hover{background:var(--b4);transform:translateY(-1px)}
+.btn-outline-brown{
+  padding:.8rem 1.8rem;background:transparent;color:var(--b3);
+  border:1px solid var(--b2);
+  font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  cursor:pointer;font-family:'Jost',sans-serif;
+  transition:all .2s;text-decoration:none;display:inline-block;
+}
+.btn-outline-brown:hover{background:var(--b3);color:var(--w)}
+.loc-right{
+  background:var(--b2);min-height:500px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;cursor:pointer;
+}
+.loc-right:hover .loc-map-btn{background:var(--b3)}
+.map-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(250,250,247,.07) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(250,250,247,.07) 1px,transparent 1px);
+  background-size:32px 32px;
+}
+.map-pin-box{
+  position:relative;z-index:1;
+  background:var(--w);padding:2rem 2.5rem;
+  text-align:center;
+  box-shadow:0 8px 40px rgba(26,16,8,.2);
+}
+.map-pin-icon{color:var(--b3);margin-bottom:.6rem}
+.map-pin-icon svg{width:28px;height:28px}
+.map-pin-name{font-family:'Playfair Display',serif;font-size:1rem;color:var(--t1);margin-bottom:.2rem}
+.map-pin-addr{font-size:.75rem;font-weight:300;color:var(--t3)}
+.loc-map-btn{
+  position:absolute;bottom:2rem;right:2rem;z-index:1;
+  background:var(--b4);color:var(--w);
+  padding:.65rem 1.4rem;
+  font-size:.65rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  border:none;cursor:pointer;font-family:'Jost',sans-serif;
+  transition:background .2s;
+}
+
+/* ─── EVENTOS ─── */
+#eventos{background:var(--w)}
+.evt-grid{display:grid;grid-template-columns:5fr 3fr;gap:2px;background:var(--line)}
+.evt-main{
+  background:var(--w);padding:3.5rem;
+  border-bottom:none;position:relative;overflow:hidden;
+}
+.evt-main::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;background:var(--b2)}
+.evt-big-date{
+  font-family:'Playfair Display',serif;
+  font-size:5rem;font-weight:400;color:var(--b1);line-height:1;
+  margin-bottom:.2rem;
+}
+.evt-big-month{font-size:.7rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--b2);margin-bottom:2rem}
+.evt-main-title{font-family:'Playfair Display',serif;font-size:1.75rem;font-weight:400;color:var(--t1);margin-bottom:.8rem;line-height:1.25}
+.evt-main-desc{font-size:.9rem;font-weight:300;color:var(--t3);line-height:1.75;max-width:480px}
+.evt-main .btn-dark{margin-top:2rem}
+.evt-side{display:flex;flex-direction:column;gap:2px}
+.evt-card{
+  background:var(--s);padding:1.8rem 1.6rem;
+  display:flex;gap:1.2rem;align-items:flex-start;cursor:pointer;
+  transition:background .2s;flex:1;
+}
+.evt-card:hover{background:var(--s2)}
+.evt-date-box{text-align:center;min-width:40px;flex-shrink:0}
+.evt-d{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:500;color:var(--b3);line-height:1}
+.evt-m{font-size:.58rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--b2);margin-top:.1rem}
+.evt-info h4{font-size:.92rem;font-weight:500;color:var(--t1);margin-bottom:.25rem;line-height:1.3}
+.evt-info p{font-size:.78rem;font-weight:300;color:var(--t3)}
+
+/* ─── CONTACTO ─── */
+#contacto{background:var(--s);display:grid;grid-template-columns:1fr 1fr;gap:0;padding:0}
+.cont-left{padding:6rem 5vw;background:var(--w)}
+.cont-right{padding:6rem 4vw;background:var(--s);display:flex;flex-direction:column;justify-content:center}
+.form{display:flex;flex-direction:column;gap:1.2rem}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.form-g{display:flex;flex-direction:column;gap:.4rem}
+.form-lbl{font-size:.65rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--b2)}
+.form-ctrl{
+  background:var(--s);border:1px solid var(--line2);
+  padding:.8rem 1rem;font-family:'Jost',sans-serif;font-size:.9rem;color:var(--t1);
+  outline:none;transition:border-color .2s;
+  -webkit-appearance:none;
+}
+.form-ctrl:focus{border-color:var(--b2);background:var(--w)}
+.form-ctrl::placeholder{color:var(--t3);opacity:.6}
+textarea.form-ctrl{resize:vertical;min-height:110px}
+.form-submit{
+  align-self:flex-start;padding:.9rem 2.2rem;background:var(--b3);color:var(--w);
+  font-size:.72rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;
+  border:none;cursor:pointer;font-family:'Jost',sans-serif;
+  transition:background .2s,transform .15s;margin-top:.5rem;
+}
+.form-submit:hover{background:var(--b4);transform:translateY(-2px)}
+.form-note{font-size:.78rem;font-weight:300;color:var(--t3);margin-top:.4rem}
+.contact-blocks{display:flex;flex-direction:column;gap:2rem}
+.cont-block h4{font-size:.65rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--b2);margin-bottom:.5rem}
+.cont-block p{font-size:.9rem;font-weight:300;color:var(--t2);line-height:1.65}
+.social-links{display:flex;gap:.6rem;margin-top:2.5rem}
+.soc{
+  width:40px;height:40px;border:1px solid var(--line2);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--t2);text-decoration:none;
+  transition:all .2s;cursor:pointer;background:none;
+}
+.soc:hover{background:var(--b3);border-color:var(--b3);color:var(--w)}
+.soc svg{width:16px;height:16px}
+
+/* ─── FOOTER ─── */
+footer{
+  background:var(--k);
+  display:grid;grid-template-columns:2.5fr 1fr 1fr 1fr;
+  gap:4rem;padding:5rem 5vw 3rem;
+}
+.foot-brand-name{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--w);margin-bottom:.6rem}
+.foot-brand-sub{font-size:.62rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--b1);margin-bottom:1.2rem}
+.foot-brand-p{font-size:.83rem;font-weight:300;color:var(--b2);line-height:1.7;max-width:260px}
+.foot-col-title{font-size:.62rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--b1);margin-bottom:1.2rem}
+.foot-col ul{list-style:none;display:flex;flex-direction:column;gap:.55rem}
+.foot-col ul a{font-size:.83rem;font-weight:300;color:var(--b2);text-decoration:none;transition:color .2s}
+.foot-col ul a:hover{color:var(--w)}
+.foot-bottom{
+  background:var(--b4);
+  display:flex;justify-content:space-between;align-items:center;
+  padding:1.2rem 5vw;flex-wrap:wrap;gap:1rem;
+}
+.foot-bottom p{font-size:.72rem;font-weight:300;color:var(--b2)}
+
+/* ─── MODAL ─── */
+.overlay{
+  display:none;position:fixed;inset:0;z-index:1000;
+  background:rgba(26,16,8,.7);
+  align-items:center;justify-content:center;
+  backdrop-filter:blur(4px);
+}
+.overlay.open{display:flex}
+.modal{
+  background:var(--w);max-width:520px;width:92%;
+  padding:3rem;position:relative;
+  animation:mIn .3s ease;
+}
+@keyframes mIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.modal-x{
+  position:absolute;top:1.2rem;right:1.2rem;
+  background:none;border:none;cursor:pointer;
+  color:var(--t3);font-size:1.2rem;line-height:1;
+  transition:color .2s;
+}
+.modal-x:hover{color:var(--t1)}
+.modal-tag{font-size:.62rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--b2);margin-bottom:.8rem}
+.modal-title{font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:400;color:var(--t1);margin-bottom:.3rem}
+.modal .divider{margin:.8rem 0 1.2rem}
+.modal-body{font-size:.9rem;font-weight:300;color:var(--t3);line-height:1.75;margin-bottom:.6rem}
+.modal-cta{margin-top:1.5rem}
+
+/* ─── TOAST ─── */
+.toast{
+  position:fixed;bottom:2.5rem;left:50%;
+  transform:translateX(-50%) translateY(80px);
+  background:var(--b4);color:var(--w);
+  padding:.85rem 2rem;font-size:.82rem;font-weight:400;
+  z-index:2000;pointer-events:none;
+  transition:transform .4s cubic-bezier(.175,.885,.32,1.275);
+  white-space:nowrap;
+}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:960px){
+  .nav-menu{display:none}
+  #hero{grid-template-columns:1fr}
+  .hero-right{min-height:300px;padding:2.5rem}
+  .panel-stats{flex-direction:row;flex-wrap:wrap;gap:1.5rem}
+  #nosotros,#ubicacion,#contacto{grid-template-columns:1fr}
+  .about-right{grid-template-rows:1fr}
+  .cat-grid{grid-template-columns:1fr 1fr}
+  .evt-grid{grid-template-columns:1fr}
+  footer{grid-template-columns:1fr 1fr;gap:2.5rem}
+  .sec{padding:4rem 5vw}
+  .dir-controls{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .cat-grid{grid-template-columns:1fr}
+  footer{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav id="nav">
+  <a class="nav-brand" href="#hero">
+    <span class="nav-brand-main">Distrito del Calzado</span>
+    <span class="nav-brand-sub">San Francisco · Bucaramanga</span>
+  </a>
+  <ul class="nav-menu">
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#categorias">Categorías</a></li>
+    <li><a href="#directorio">Directorio</a></li>
+    <li><a href="#eventos">Eventos</a></li>
+    <li><a href="#ubicacion">Ubicación</a></li>
+  </ul>
+  <a href="#contacto" class="nav-cta">Contacto</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">
+      <span class="tag">Bucaramanga, Colombia</span>
+    </div>
+    <h1 class="hero-num serif">
+      El corazón<br>del <em>calzado</em><br>colombiano
+    </h1>
+    <p class="hero-lead">
+      San Francisco reúne en pocas cuadras toda la cadena productiva del calzado: diseño, manufactura, insumos y distribución, con décadas de tradición artesanal.
+    </p>
+    <div class="hero-btns">
+      <a href="#directorio" class="btn-dark">Explorar directorio</a>
+      <a href="#nosotros" class="btn-ghost">Conocer más</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-n serif">300+</div>
+        <div class="hero-stat-l">Establecimientos</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-n serif">60</div>
+        <div class="hero-stat-l">Años de historia</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-n serif">5K+</div>
+        <div class="hero-stat-l">Empleos directos</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right" style="padding:0;position:relative;overflow:hidden;min-height:100%">
+    <img
+      src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=900&h=1200&fit=crop&q=90"
+      alt="Zapatos del Distrito del Calzado San Francisco Bucaramanga"
+      style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block;">
+    <div style="position:absolute;inset:0;background:linear-gradient(160deg,rgba(26,16,8,.05) 0%,rgba(26,16,8,.45) 55%,rgba(26,16,8,.85) 100%)"></div>
+    <div class="hero-right-badge" style="position:absolute;top:2.5rem;right:2.5rem;z-index:2">
+      <div class="badge-n serif">#1</div>
+      <div class="badge-l">Distrito calzado Colombia</div>
+    </div>
+    <div style="position:absolute;bottom:0;left:0;right:0;z-index:2;padding:2.5rem">
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:rgba(250,250,247,.12)">
+        <div style="padding:1.2rem;background:rgba(26,16,8,.5);backdrop-filter:blur(8px);text-align:center">
+          <div class="panel-stat-n serif" style="font-size:2.2rem">25M+</div>
+          <div class="panel-stat-l">Pares / año</div>
+        </div>
+        <div style="padding:1.2rem;background:rgba(26,16,8,.5);backdrop-filter:blur(8px);text-align:center">
+          <div class="panel-stat-n serif" style="font-size:2.2rem">15</div>
+          <div class="panel-stat-l">Países exportación</div>
+        </div>
+        <div style="padding:1.2rem;background:rgba(26,16,8,.5);backdrop-filter:blur(8px);text-align:center">
+          <div class="panel-stat-n serif" style="font-size:2.2rem">300+</div>
+          <div class="panel-stat-l">Establecimientos</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NOSOTROS -->
+<section id="nosotros">
+  <div class="about-left">
+    <span class="tag">Quiénes somos</span>
+    <span class="divider"></span>
+    <h2 class="sec-title serif">Un legado construido<br><em>par a par</em></h2>
+    <p class="about-body">El barrio San Francisco de Bucaramanga se consolidó como el epicentro del calzado colombiano gracias a la vocación artesanal de sus habitantes y la tradición familiar que se transmite de generación en generación.</p>
+    <p class="about-body">Desde pequeños talleres hasta grandes fábricas exportadoras, el distrito alberga toda la cadena productiva en pocas cuadras, con estándares de calidad reconocidos internacionalmente.</p>
+    <div class="about-pull">
+      "Aquí cada par de zapatos lleva el sello de manos expertas que conocen su oficio desde la infancia."
+    </div>
+    <div class="feat-list">
+      <div class="feat-item">Producción artesanal e industrial integrada</div>
+      <div class="feat-item">Cuero legítimo y materiales de primera calidad</div>
+      <div class="feat-item">Exportación a toda América y Europa</div>
+      <div class="feat-item">Formación continua del gremio zapatero</div>
+    </div>
+  </div>
+  <div class="about-right" style="position:relative;overflow:hidden;min-height:520px;">
+    <img
+      src="https://periodicoquince.com/wp-content/uploads/2022/08/WhatsApp-Image-2022-08-25-at-9.09.12-AM-1024x576.jpeg"
+      alt="Calle del Distrito del Calzado, Barrio San Francisco, Bucaramanga"
+      style="width:100%;height:100%;object-fit:cover;display:block;position:absolute;inset:0;"
+      onerror="this.style.display='none'"
+    >
+    <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(61,42,24,.92) 0%,rgba(61,42,24,.3) 60%,transparent 100%)"></div>
+    <div style="position:absolute;bottom:0;left:0;right:0;padding:2.5rem;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(250,250,247,.1)">
+      <div style="padding:1.5rem;background:rgba(61,42,24,.55);backdrop-filter:blur(6px);">
+        <div class="about-panel-n serif">1963</div>
+        <div class="about-panel-l">Fundación del distrito</div>
+        <div class="about-panel-d">Los primeros talleres familiares que forjaron la tradición zapatera de Bucaramanga.</div>
+      </div>
+      <div style="padding:1.5rem;background:rgba(26,16,8,.6);backdrop-filter:blur(6px);">
+        <div class="about-panel-n serif">300+</div>
+        <div class="about-panel-l">Establecimientos</div>
+        <div class="about-panel-d">Unidos bajo una visión de calidad, innovación y desarrollo regional sostenible.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORÍAS -->
+<section id="categorias" class="sec">
+  <div class="sec-h" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1.5rem">
+    <div>
+      <span class="tag">Oferta comercial</span>
+      <span class="divider"></span>
+      <h2 class="sec-title serif">Lo que encontrarás<br>en el distrito</h2>
+    </div>
+    <a href="#directorio" class="btn-ghost">Ver directorio completo</a>
+  </div>
+  <div class="cat-grid">
+
+    <!-- 01 · Calzado Femenino -->
+    <div class="cat-card" onclick="openModal('m-dama')">
+      <div class="cat-card-accent"></div>
+      <div class="cat-img-wrap">
+        <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=700&h=400&fit=crop&q=90" alt="Zapatos femeninos tacones">
+        <div class="cat-img-overlay"></div>
+      </div>
+      <span class="cat-num serif">01</span>
+      <h3 class="cat-title serif">Calzado Femenino</h3>
+      <p class="cat-desc">Tacones, sandalias, baletas, botas y zapatos de vestir. Moda y elegancia en cada diseño de temporada.</p>
+      <span class="cat-link">Ver almacenes <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 6h8M7 3l3 3-3 3"/></svg></span>
+    </div>
+
+    <!-- 02 · Calzado Masculino -->
+    <div class="cat-card" onclick="openModal('m-cab')">
+      <div class="cat-card-accent"></div>
+      <div class="cat-img-wrap">
+        <img src="https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?w=700&h=400&fit=crop&q=90" alt="Zapatos masculinos Oxford cuero">
+        <div class="cat-img-overlay"></div>
+      </div>
+      <span class="cat-num serif">02</span>
+      <h3 class="cat-title serif">Calzado Masculino</h3>
+      <p class="cat-desc">Zapatos Oxford, mocasines, botines y calzado sport de cuero legítimo. Elegancia y confort duradero.</p>
+      <span class="cat-link">Ver almacenes <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 6h8M7 3l3 3-3 3"/></svg></span>
+    </div>
+
+    <!-- 03 · Calzado Infantil -->
+    <div class="cat-card" onclick="openModal('m-nino')">
+      <div class="cat-card-accent"></div>
+      <div class="cat-img-wrap">
+        <img src="https://images.unsplash.com/photo-1514590734052-344a18719611?w=700&h=400&fit=crop&q=90" alt="Zapatos infantiles coloridos">
+        <div class="cat-img-overlay"></div>
+      </div>
+      <span class="cat-num serif">03</span>
+      <h3 class="cat-title serif">Calzado Infantil</h3>
+      <p class="cat-desc">Colegial, sport y casual para niños y niñas. Durabilidad y seguridad garantizadas en cada paso.</p>
+      <span class="cat-link">Ver almacenes <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 6h8M7 3l3 3-3 3"/></svg></span>
+    </div>
+
+    <!-- 04 · Insumos y Materiales -->
+    <div class="cat-card" onclick="openModal('m-ins')">
+      <div class="cat-card-accent"></div>
+      <div class="cat-img-wrap">
+        <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=700&h=400&fit=crop&q=90" alt="Zapatillas cuero insumos taller">
+        <div class="cat-img-overlay"></div>
+      </div>
+      <span class="cat-num serif">04</span>
+      <h3 class="cat-title serif">Insumos y Materiales</h3>
+      <p class="cat-desc">Cueros, suelas, hormas, pegantes, hilos y herrajes para la industria zapatera al por mayor.</p>
+      <span class="cat-link">Ver proveedores <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 6h8M7 3l3 3-3 3"/></svg></span>
+    </div>
+
+    <!-- 05 · Maquinaria y Equipos -->
+    <div class="cat-card" onclick="openModal('m-maq')">
+      <div class="cat-card-accent"></div>
+      <div class="cat-img-wrap">
+        <img src="https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=700&h=400&fit=crop&q=90" alt="Zapatos deportivos producción">
+        <div class="cat-img-overlay"></div>
+      </div>
+      <span class="cat-num serif">05</span>
+      <h3 class="cat-title serif">Maquinaria y Equipos</h3>
+      <p class="cat-desc">Troqueladoras, ensambladoras, cosedoras industriales y equipos de producción para talleres modernos.</p>
+      <span class="cat-link">Ver distribuidores <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 6h8M7 3l3 3-3 3"/></svg></span>
+    </div>
+
+    <!-- 06 · Venta al por Mayor -->
+    <div class="cat-card" onclick="openModal('m-may')">
+      <div class="cat-card-accent"></div>
+      <div class="cat-img-wrap">
+        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=700&h=400&fit=crop&q=90" alt="Zapatos colección mayorista">
+        <div class="cat-img-overlay"></div>
+      </div>
+      <span class="cat-num serif">06</span>
+      <h3 class="cat-title serif">Venta al por Mayor</h3>
+      <p class="cat-desc">Distribuidores con catálogos amplios para comerciantes nacionales e internacionales a precios de fábrica.</p>
+      <span class="cat-link">Solicitar catálogo <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 6h8M7 3l3 3-3 3"/></svg></span>
+    </div>
+
+  </div>
+</section>
+
+<!-- DIRECTORIO -->
+<section id="directorio" class="sec">
+  <div class="sec-h">
+    <span class="tag">Directorio comercial</span>
+    <span class="divider"></span>
+    <h2 class="sec-title serif" style="color:var(--w)">Encuentra tu proveedor<br>o establecimiento ideal</h2>
+    <p class="sec-sub" style="color:var(--b1);margin-top:.6rem">Más de 300 comercios, fábricas y proveedores registrados en el distrito.</p>
+  </div>
+  <div class="dir-controls">
+    <input class="dir-input" id="dir-search" type="text" placeholder="Buscar por nombre o descripción…" oninput="filterDir()">
+    <select class="dir-select" id="dir-cat" onchange="filterDir()">
+      <option value="">Todas las categorías</option>
+      <option value="Femenino">Calzado femenino</option>
+      <option value="Masculino">Calzado masculino</option>
+      <option value="Infantil">Calzado infantil</option>
+      <option value="Insumos">Insumos</option>
+      <option value="Mayoreo">Mayoreo</option>
+      <option value="Maquinaria">Maquinaria</option>
+    </select>
+  </div>
+  <div class="dir-grid" id="dir-grid"></div>
+</section>
+
+<!-- UBICACIÓN -->
+<section id="ubicacion" style="padding:0">
+  <div class="loc-left">
+    <span class="tag">Cómo llegar</span>
+    <span class="divider"></span>
+    <h2 class="sec-title serif">Visítanos en<br><em>San Francisco</em></h2>
+    <div class="loc-items">
+      <div class="loc-item">
+        <div class="loc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg></div>
+        <div>
+          <div class="loc-label">Dirección principal</div>
+          <div class="loc-val">Carrera 15 entre calles 30 y 38<br>Barrio San Francisco, Bucaramanga</div>
+        </div>
+      </div>
+      <div class="loc-item">
+        <div class="loc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg></div>
+        <div>
+          <div class="loc-label">Horario general del distrito</div>
+          <div class="loc-val">Lunes – Sábado: 8:00 a.m. – 6:00 p.m.<br>Domingo: 9:00 a.m. – 2:00 p.m.</div>
+        </div>
+      </div>
+      <div class="loc-item">
+        <div class="loc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 5a2 2 0 0 1 2-2h3.28l1.72 4.24-2.1 1.47A11 11 0 0 0 14.3 14l1.47-2.1 4.24 1.72V17a2 2 0 0 1-2 2C9.16 19 5 14.84 5 10a2 2 0 0 1-2-5z"/></svg></div>
+        <div>
+          <div class="loc-label">Oficina del gremio</div>
+          <div class="loc-val">(607) 630 0000<br>WhatsApp: +57 310 000 0000</div>
+        </div>
+      </div>
+    </div>
+    <div class="loc-btns">
+      <button class="btn-brown" onclick="openMaps()">Abrir en Google Maps</button>
+      <button class="btn-outline-brown" onclick="copyAddr()">Copiar dirección</button>
+    </div>
+  </div>
+  <div class="loc-right" onclick="openMaps()">
+    <div class="map-grid"></div>
+    <div class="map-pin-box">
+      <div class="map-pin-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+      </div>
+      <div class="map-pin-name serif">Distrito del Calzado</div>
+      <div class="map-pin-addr">San Francisco · Bucaramanga, Santander</div>
+    </div>
+    <button class="loc-map-btn">Ver mapa completo →</button>
+  </div>
+</section>
+
+<!-- EVENTOS -->
+<section id="eventos" class="sec">
+  <div class="sec-h" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1.5rem;margin-bottom:2.5rem">
+    <div>
+      <span class="tag">Agenda 2025</span>
+      <span class="divider"></span>
+      <h2 class="sec-title serif">Eventos del<br>distrito</h2>
+    </div>
+    <a href="#contacto" class="btn-ghost">Ver agenda completa</a>
+  </div>
+  <div class="evt-grid">
+    <div class="evt-main">
+      <div class="evt-big-date serif">18</div>
+      <div class="evt-big-month">Julio · 2025</div>
+      <h3 class="evt-main-title serif">Feria Nacional del Calzado San Francisco 2025</h3>
+      <p class="evt-main-desc">El evento más importante del sector reúne a más de 200 expositores nacionales e internacionales. Ruedas de negocios, lanzamientos de colección, pasarelas y talleres de manufactura sostenible. Entrada libre para el público.</p>
+      <a href="#contacto" class="btn-dark">Registrarse al evento</a>
+    </div>
+    <div class="evt-side">
+      <div class="evt-card" onclick="toast('Abriendo información del evento…')">
+        <div class="evt-date-box"><div class="evt-d serif">05</div><div class="evt-m">Jun</div></div>
+        <div class="evt-info"><h4>Rueda de negocios exportadores</h4><p>Cámara de Comercio de Bucaramanga</p></div>
+      </div>
+      <div class="evt-card" onclick="toast('Abriendo información del evento…')">
+        <div class="evt-date-box"><div class="evt-d serif">22</div><div class="evt-m">Jun</div></div>
+        <div class="evt-info"><h4>Taller: Diseño de calzado sostenible</h4><p>Centro de formación SENA</p></div>
+      </div>
+      <div class="evt-card" onclick="toast('Abriendo información del evento…')">
+        <div class="evt-date-box"><div class="evt-d serif">10</div><div class="evt-m">Jul</div></div>
+        <div class="evt-info"><h4>Innovación en procesos con cuero</h4><p>Auditorio Gremial San Francisco</p></div>
+      </div>
+      <div class="evt-card" onclick="toast('Abriendo información del evento…')">
+        <div class="evt-date-box"><div class="evt-d serif">28</div><div class="evt-m">Jul</div></div>
+        <div class="evt-info"><h4>Remate de temporada · Todo el distrito</h4><p>Ofertas en todos los almacenes</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto" style="padding:0">
+  <div class="cont-left">
+    <span class="tag">Contáctenos</span>
+    <span class="divider"></span>
+    <h2 class="sec-title serif">Hablemos</h2>
+    <p style="font-size:.9rem;font-weight:300;color:var(--t3);margin-bottom:2rem;line-height:1.75">¿Eres comerciante, fabricante o quieres conocer el distrito? Escríbenos y respondemos en menos de 48 horas.</p>
+    <form class="form" onsubmit="submitForm(event)">
+      <div class="form-row">
+        <div class="form-g">
+          <label class="form-lbl">Nombre completo</label>
+          <input class="form-ctrl" type="text" placeholder="Tu nombre" required>
+        </div>
+        <div class="form-g">
+          <label class="form-lbl">Teléfono</label>
+          <input class="form-ctrl" type="tel" placeholder="+57 300 000 0000">
+        </div>
+      </div>
+      <div class="form-g">
+        <label class="form-lbl">Correo electrónico</label>
+        <input class="form-ctrl" type="email" placeholder="correo@ejemplo.com" required>
+      </div>
+      <div class="form-g">
+        <label class="form-lbl">Asunto</label>
+        <select class="form-ctrl">
+          <option>Información general</option>
+          <option>Registro de establecimiento</option>
+          <option>Eventos y ferias</option>
+          <option>Exportación y comercio exterior</option>
+          <option>Prensa y medios</option>
+        </select>
+      </div>
+      <div class="form-g">
+        <label class="form-lbl">Mensaje</label>
+        <textarea class="form-ctrl" placeholder="Cuéntanos en qué podemos ayudarte…" required></textarea>
+      </div>
+      <button type="submit" class="form-submit">Enviar mensaje</button>
+      <p class="form-note">Respondemos en un plazo máximo de 2 días hábiles.</p>
+    </form>
+  </div>
+  <div class="cont-right">
+    <span class="tag">Información de contacto</span>
+    <span class="divider"></span>
+    <div class="contact-blocks">
+      <div class="cont-block">
+        <h4>Oficina del gremio</h4>
+        <p>Carrera 15 #32-15, Local 101<br>Barrio San Francisco, Bucaramanga, Santander</p>
+      </div>
+      <div class="cont-block">
+        <h4>Correo electrónico</h4>
+        <p>info@distritocalzado-sf.com<br>comercial@distritocalzado-sf.com</p>
+      </div>
+      <div class="cont-block">
+        <h4>Teléfonos</h4>
+        <p>(607) 630 0000 — Línea fija<br>+57 310 000 0000 — WhatsApp</p>
+      </div>
+      <div class="cont-block">
+        <h4>Horario de atención</h4>
+        <p>Lunes a viernes: 8:00 a.m. – 5:00 p.m.<br>Sábados: 8:00 a.m. – 12:00 m.</p>
+      </div>
+    </div>
+    <div class="social-links">
+      <button class="soc" aria-label="Facebook" onclick="toast('Abriendo Facebook…')">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+      </button>
+      <button class="soc" aria-label="Instagram" onclick="toast('Abriendo Instagram…')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".5" fill="currentColor"/></svg>
+      </button>
+      <button class="soc" aria-label="WhatsApp" onclick="toast('Abriendo WhatsApp…')">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347"/></svg>
+      </button>
+      <button class="soc" aria-label="YouTube" onclick="toast('Abriendo YouTube…')">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.4a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="#fff"/></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="foot-brand-name serif">Distrito del Calzado</div>
+    <div class="foot-brand-sub">San Francisco · Bucaramanga</div>
+    <p class="foot-brand-p">El epicentro del calzado artesanal e industrial de Colombia, donde tradición y oficio se convierten en orgullo nacional.</p>
+  </div>
+  <div class="foot-col">
+    <div class="foot-col-title">Navegación</div>
+    <ul>
+      <li><a href="#hero">Inicio</a></li>
+      <li><a href="#nosotros">Nosotros</a></li>
+      <li><a href="#categorias">Categorías</a></li>
+      <li><a href="#directorio">Directorio</a></li>
+    </ul>
+  </div>
+  <div class="foot-col">
+    <div class="foot-col-title">Servicios</div>
+    <ul>
+      <li><a href="#eventos">Eventos</a></li>
+      <li><a href="#ubicacion">Cómo llegar</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+      <li><a href="#contacto">Prensa</a></li>
+    </ul>
+  </div>
+  <div class="foot-col">
+    <div class="foot-col-title">Contacto</div>
+    <ul>
+      <li><a href="#">(607) 630 0000</a></li>
+      <li><a href="#">WhatsApp</a></li>
+      <li><a href="#">info@distritocalzado-sf.com</a></li>
+      <li><a href="#">Cra 15 · San Francisco</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="foot-bottom">
+  <p>© 2026 Distrito del Calzado San Francisco · Bucaramanga, Colombia</p>
+  <p>Hecho con orgullo bumangués 🇨🇴</p>
+</div>
+
+<!-- MODALES -->
+<div class="overlay" id="m-dama"><div class="modal">
+  <button class="modal-x" onclick="closeModal('m-dama')">✕</button>
+  <div class="modal-tag">Categoría 01</div>
+  <h3 class="modal-title serif">Calzado Femenino</h3>
+  <span class="divider"></span>
+  <p class="modal-body">Más de 80 almacenes especializados con tacones de aguja y cubano, sandalias de cuero legítimo, baletas, botas largas y cortas, plataformas y zapatos de vestir para toda ocasión.</p>
+  <p class="modal-body">Las colecciones se renuevan cada temporada con los últimos diseños de moda internacional, adaptados al gusto y presupuesto del mercado colombiano.</p>
+  <a href="#directorio" class="btn-dark modal-cta" onclick="closeModal('m-dama')">Ver almacenes en el directorio</a>
+</div></div>
+
+<div class="overlay" id="m-cab"><div class="modal">
+  <button class="modal-x" onclick="closeModal('m-cab')">✕</button>
+  <div class="modal-tag">Categoría 02</div>
+  <h3 class="modal-title serif">Calzado Masculino</h3>
+  <span class="divider"></span>
+  <p class="modal-body">Zapatos Oxford, mocasines, botines, calzado sport y casuales de cuero legítimo con reconocimiento nacional. Elegancia y resistencia del calzado bumangués para hombre.</p>
+  <p class="modal-body">Encuentra desde tallas especiales hasta ediciones de colección en cuero curtido artesanalmente en los talleres del propio barrio.</p>
+  <a href="#directorio" class="btn-dark modal-cta" onclick="closeModal('m-cab')">Ver almacenes en el directorio</a>
+</div></div>
+
+<div class="overlay" id="m-nino"><div class="modal">
+  <button class="modal-x" onclick="closeModal('m-nino')">✕</button>
+  <div class="modal-tag">Categoría 03</div>
+  <h3 class="modal-title serif">Calzado Infantil</h3>
+  <span class="divider"></span>
+  <p class="modal-body">Calzado escolar, deportivo y casual para bebés, niños y jóvenes. Materiales seguros con certificación, suelas antideslizantes y diseños modernos pensados para el bienestar del menor.</p>
+  <p class="modal-body">Tallas desde el número 16 hasta el 34, con opciones de personalización y compra por docenas para distribuidores.</p>
+  <a href="#directorio" class="btn-dark modal-cta" onclick="closeModal('m-nino')">Ver almacenes en el directorio</a>
+</div></div>
+
+<div class="overlay" id="m-ins"><div class="modal">
+  <button class="modal-x" onclick="closeModal('m-ins')">✕</button>
+  <div class="modal-tag">Categoría 04</div>
+  <h3 class="modal-title serif">Insumos y Materiales</h3>
+  <span class="divider"></span>
+  <p class="modal-body">El distrito concentra a los principales distribuidores de insumos: cueros napa, serraje y forro, suelas de caucho y PVC, plantillas, hilos encerados, pegantes industriales y herrajes decorativos.</p>
+  <p class="modal-body">Venta al detal y al por mayor. Todo lo que un taller o fábrica necesita, disponible a pocos pasos.</p>
+  <a href="#directorio" class="btn-dark modal-cta" onclick="closeModal('m-ins')">Ver proveedores en el directorio</a>
+</div></div>
+
+<div class="overlay" id="m-maq"><div class="modal">
+  <button class="modal-x" onclick="closeModal('m-maq')">✕</button>
+  <div class="modal-tag">Categoría 05</div>
+  <h3 class="modal-title serif">Maquinaria y Equipos</h3>
+  <span class="divider"></span>
+  <p class="modal-body">Distribuidores de maquinaria para la industria del calzado: máquinas de coser industriales, troqueladoras, ensambladoras, lustradoras y equipos de horma con garantía.</p>
+  <p class="modal-body">Servicio técnico especializado, repuestos originales y asesoría para la modernización de su taller o línea de producción.</p>
+  <a href="#directorio" class="btn-dark modal-cta" onclick="closeModal('m-maq')">Ver distribuidores en el directorio</a>
+</div></div>
+
+<div class="overlay" id="m-may"><div class="modal">
+  <button class="modal-x" onclick="closeModal('m-may')">✕</button>
+  <div class="modal-tag">Categoría 06</div>
+  <h3 class="modal-title serif">Venta al por Mayor</h3>
+  <span class="divider"></span>
+  <p class="modal-body">Cientos de productores y distribuidores mayoristas con catálogos de miles de referencias. Ideal para comerciantes de todo el país y exportadores de América Latina.</p>
+  <p class="modal-body">Precios directos de fábrica, pedidos por talla y color, facturación electrónica y despachos a todo Colombia con empresas de logística aliadas.</p>
+  <a href="#contacto" class="btn-dark modal-cta" onclick="closeModal('m-may')">Solicitar catálogo mayorista</a>
+</div></div>
+
+<!-- TOAST -->
+<div class="toast" id="toast-el"></div>
+
+<script>
+// Nav scroll
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').classList.toggle('solid',scrollY>40);
+});
+
+// Directorio
+const catColor={
+  'Femenino':'#C8A882','Masculino':'#8B7355','Infantil':'#A89070',
+  'Insumos':'#7A6050','Mayoreo':'#6B5035','Maquinaria':'#5A4530'
+};
+const shops=[
+  {n:'Calzado Divina',c:'Femenino',d:'Cra 15 #30-42 · Tacones y sandalias premium',img:'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=88&h=88&fit=crop&q=80'},
+  {n:'Fábrica El Maestro',c:'Masculino',d:'Cra 16 #31-10 · Cuero legítimo desde 1975',img:'https://images.unsplash.com/photo-1614252369475-531eba835eb1?w=88&h=88&fit=crop&q=80'},
+  {n:'Zapatos Piecitos',c:'Infantil',d:'Calle 33 #15-22 · Escolar y casual infantil',img:'https://images.unsplash.com/photo-1518831959646-742c3a14ebf6?w=88&h=88&fit=crop&q=80'},
+  {n:'Insumos Santander',c:'Insumos',d:'Cra 14 #32-05 · Cueros y suelas al por mayor',img:'https://images.unsplash.com/photo-1416886741559-42f5a9e90e2f?w=88&h=88&fit=crop&q=80'},
+  {n:'Distribuidora Cóndor',c:'Mayoreo',d:'Calle 34 #16-08 · Exportadores certificados',img:'https://images.unsplash.com/photo-1506629082955-511b1aa562c8?w=88&h=88&fit=crop&q=80'},
+  {n:'Moda Femenina Luna',c:'Femenino',d:'Cra 15 #31-15 · Colecciones de temporada',img:'https://images.unsplash.com/photo-1515347619252-60a4bf4fff4f?w=88&h=88&fit=crop&q=80'},
+  {n:'Don Calzado',c:'Masculino',d:'Cra 15 #33-20 · Oxford y mocasines artesanales',img:'https://images.unsplash.com/photo-1559707289-aa553826c5d3?w=88&h=88&fit=crop&q=80'},
+  {n:'Cueros y Pieles SA',c:'Insumos',d:'Cra 13 #30-18 · Napa, serraje y forro',img:'https://images.unsplash.com/photo-1452195100486-9cc805987862?w=88&h=88&fit=crop&q=80'},
+  {n:'Todo Zapato Mayorista',c:'Mayoreo',d:'Calle 35 #14-30 · Más de 500 referencias',img:'https://images.unsplash.com/photo-1549298916-b41d501d3772?w=88&h=88&fit=crop&q=80'},
+  {n:'Pasos Seguros',c:'Infantil',d:'Cra 16 #32-44 · Bebé y escolar certificado',img:'https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=88&h=88&fit=crop&q=80'},
+  {n:'Talento Bumangués',c:'Femenino',d:'Calle 31 #15-60 · Botas artesanales de colección',img:'https://images.unsplash.com/photo-1591160690555-5d7e4432cc8c?w=88&h=88&fit=crop&q=80'},
+  {n:'Elegance Shoes',c:'Masculino',d:'Cra 15 #34-12 · Línea premium exportación',img:'https://images.unsplash.com/photo-1603487742131-4160ec999306?w=88&h=88&fit=crop&q=80'},
+  {n:'Maquinaria del Calzado',c:'Maquinaria',d:'Cra 14 #31-08 · Troqueladoras y cosedoras',img:'https://images.unsplash.com/photo-1565034946487-077786996e27?w=88&h=88&fit=crop&q=80'},
+  {n:'Hermanos Vega',c:'Mayoreo',d:'Calle 32 #17-22 · Distribuidores nacionales',img:'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=88&h=88&fit=crop&q=80'},
+];
+
+function initials(name){return name.split(' ').slice(0,2).map(w=>w[0]).join('').toUpperCase()}
+
+function renderDir(arr){
+  const g=document.getElementById('dir-grid');
+  if(!arr.length){g.innerHTML='<div class="dir-empty">No se encontraron resultados para su búsqueda.</div>';return;}
+  g.innerHTML=arr.map(s=>`
+    <div class="dir-card">
+      <div class="dir-card-head">
+        <div style="flex:1;min-width:0">
+          <div class="dir-name serif">${s.n}</div>
+          <div class="dir-detail">${s.d}</div>
+        </div>
+        <span class="dir-badge" style="background:${catColor[s.c]||'transparent'}22;border-color:${catColor[s.c]||'var(--b1)'}55;color:${catColor[s.c]||'var(--b1)'};flex-shrink:0;margin-left:.8rem">${s.c}</span>
+      </div>
+      <div class="dir-actions">
+        <button class="dir-btn" onclick="toast('Llamando a ${s.n}…')">Llamar</button>
+        <button class="dir-btn" onclick="toast('Abriendo WhatsApp con ${s.n}…')">WhatsApp</button>
+        <button class="dir-btn" onclick="toast('Mostrando ubicación de ${s.n}…')">Ubicación</button>
+      </div>
+    </div>`).join('');
+}
+
+function filterDir(){
+  const q=document.getElementById('dir-search').value.toLowerCase();
+  const c=document.getElementById('dir-cat').value;
+  renderDir(shops.filter(s=>
+    (s.n.toLowerCase().includes(q)||s.d.toLowerCase().includes(q))&&(!c||s.c===c)
+  ));
+}
+
+renderDir(shops);
+
+// Modals
+function openModal(id){document.getElementById(id).classList.add('open');document.body.style.overflow='hidden'}
+function closeModal(id){document.getElementById(id).classList.remove('open');document.body.style.overflow=''}
+document.querySelectorAll('.overlay').forEach(o=>{
+  o.addEventListener('click',e=>{if(e.target===o)closeModal(o.id)});
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.overlay.open').forEach(o=>closeModal(o.id))});
+
+// Toast
+function toast(msg){
+  const el=document.getElementById('toast-el');
+  el.textContent=msg;el.classList.add('show');
+  clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),2600);
+}
+
+// Map
+function openMaps(){window.open('https://maps.google.com/?q=Barrio+San+Francisco+Bucaramanga+Colombia','_blank')}
+function copyAddr(){navigator.clipboard&&navigator.clipboard.writeText('Carrera 15, Barrio San Francisco, Bucaramanga, Santander');toast('Dirección copiada al portapapeles')}
+
+// Form
+function submitForm(e){
+  e.preventDefault();
+  toast('¡Mensaje enviado con éxito! Responderemos pronto.');
+  e.target.reset();
+}
+</script>
+</body>
+</html>
